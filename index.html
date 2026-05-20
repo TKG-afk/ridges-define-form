@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>稜線で立体は決まる</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="stage" aria-live="polite">
+    <section class="slide cover active" data-chapter="Edge / Plane">
+      <div class="cover-copy">
+        <p class="kicker">モデリングにおける光と影の理解</p>
+        <h1>「稜線」で<br>立体は決まる</h1>
+        <div class="keyword-row">
+          <span>Edge</span><span>Plane</span><span>Light</span><span>Shadow</span><span>Silhouette</span>
+        </div>
+      </div>
+      <div class="cover-gallery">
+        <img src="https://goushiart.jp/wp-content/uploads/2018/04/ded9b7b9f57319a1c9d565fee9b434f9.png" alt="彫刻の陰影画像">
+        <img src="https://goushiart.jp/wp-content/uploads/2018/04/ae46b1f460ee46f789c27b264a6cb421.png" alt="稜線を強調した胸像">
+        <img src="https://goushiart.jp/wp-content/uploads/2018/04/portrait-2041186_640.jpg" alt="顔の陰影参考">
+      </div>
+    </section>
+
+    <section class="slide split" data-chapter="Ridge">
+      <div>
+        <p class="kicker">稜線とは何か？</p>
+        <h2>稜線 =<br>面の向きが変わる境界</h2>
+        <div class="examples">
+          <span>箱の角</span><span>頬骨</span><span>筋肉の切り替わり</span><span>メカのエッジ</span>
+        </div>
+      </div>
+      <div class="step-card">
+        <p>面が変わる</p><b>↓</b>
+        <p>光の当たり方が変わる</p><b>↓</b>
+        <p>明暗差が生まれる</p><b>↓</b>
+        <p>立体感になる</p>
+      </div>
+    </section>
+
+    <section class="slide split reverse" data-chapter="Plane Direction">
+      <div class="plane-demo">
+        <span></span><span></span><span></span><span></span>
+      </div>
+      <div>
+        <p class="kicker">モデリングで重要なのは</p>
+        <h2>「面の向き」</h2>
+        <ul class="big-list">
+          <li>面方向</li>
+          <li>法線</li>
+          <li>エッジ</li>
+        </ul>
+        <p class="note">「面を作る」=「光を設計する」</p>
+      </div>
+    </section>
+
+    <section class="slide split" data-chapter="No Ridge">
+      <div>
+        <p class="kicker">稜線が無いモデル</p>
+        <h2>光が流れて<br>形が読みにくい</h2>
+        <ul class="big-list compact">
+          <li>前後感が弱い</li>
+          <li>シルエットが曖昧</li>
+          <li>光が止まらない</li>
+          <li>どこが手前か分かりづらい</li>
+        </ul>
+      </div>
+      <div class="smooth-sphere" aria-label="のっぺりした球体"></div>
+    </section>
+
+    <section class="slide split reverse" data-chapter="With Ridge">
+      <div class="image-frame">
+        <img src="https://goushiart.jp/wp-content/uploads/2018/04/ae46b1f460ee46f789c27b264a6cb421.png" alt="稜線のある胸像">
+      </div>
+      <div>
+        <p class="kicker">稜線があるモデル</p>
+        <h2>光が止まり<br>面変化が見える</h2>
+        <ul class="big-list compact">
+          <li>頬骨・眉弓・筋肉が読める</li>
+          <li>メカエッジが強調される</li>
+          <li>ハイライトの止まる場所ができる</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="slide split" data-chapter="Light">
+      <div>
+        <p class="kicker">「光」は面に当たる</p>
+        <h2>ライトを向く面ほど<br>明るくなる</h2>
+        <ul class="big-list">
+          <li>光源方向</li>
+          <li>面方向</li>
+          <li>この2つで明るさが変わる</li>
+        </ul>
+      </div>
+      <div class="light-sphere">
+        <div class="light-source">Light</div>
+        <div class="sphere-shaded"></div>
+      </div>
+    </section>
+
+    <section class="slide split reverse" data-chapter="Terminator">
+      <div class="terminator-demo">
+        <span class="label-light">Light</span>
+        <span class="label-shadow">Shadow</span>
+        <span class="term-line">Terminator</span>
+      </div>
+      <div>
+        <p class="kicker">明暗境界線</p>
+        <h2>Terminatorに<br>立体感が出る</h2>
+        <ul class="big-list compact">
+          <li>稜線が見えやすい</li>
+          <li>面変化が強く出る</li>
+          <li>トポロジとエッジ位置が表れる</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="slide comparison" data-chapter="Hard / Soft">
+      <p class="kicker">ハードエッジとソフトエッジ</p>
+      <h2>形の性質で光の変化が違う</h2>
+      <div class="compare-grid">
+        <article>
+          <h3>Hard Edge</h3>
+          <div class="hard-block"></div>
+          <p>メカ / 武器 / 装甲 / 金属<br>強いハイライト、鋭い陰影</p>
+        </article>
+        <article>
+          <h3>Soft Edge</h3>
+          <div class="soft-block"></div>
+          <p>皮膚 / 布 / 有機物<br>滑らかな光変化、柔らかい印象</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="slide split" data-chapter="Face Planes">
+      <div>
+        <p class="kicker">キャラクター顔の稜線</p>
+        <h2>顔は<br>滑らかな球体ではない</h2>
+        <ul class="big-list compact">
+          <li>眉弓</li>
+          <li>鼻筋</li>
+          <li>頬骨</li>
+          <li>顎・唇</li>
+        </ul>
+      </div>
+      <div class="image-frame portrait">
+        <img src="https://goushiart.jp/wp-content/uploads/2018/04/portrait-2041186_640.jpg" alt="顔の陰影参考画像">
+      </div>
+    </section>
+
+    <section class="slide split reverse" data-chapter="ZBrush">
+      <div class="zbrush-card">
+        <span>Primary Forms</span>
+        <span>Secondary Forms</span>
+        <span>Plane</span>
+        <span>Edge</span>
+      </div>
+      <div>
+        <p class="kicker">ZBrushで重要な考え方</p>
+        <h2>表面を彫る前に<br>面を設計する</h2>
+        <div class="two-lines">
+          <p><b>初心者</b><br>表面を彫る</p>
+          <p><b>上級者</b><br>面を設計する</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide split" data-chapter="Low Poly">
+      <div>
+        <p class="kicker">ローポリでも立体感を出す方法</p>
+        <h2>エッジ数より<br>稜線の置き場所</h2>
+        <ul class="big-list compact">
+          <li>稜線を整理</li>
+          <li>シルエット優先</li>
+          <li>面方向を整理</li>
+          <li>不要エッジを消す</li>
+        </ul>
+      </div>
+      <div class="lowpoly-head">
+        <span></span><span></span><span></span><span></span><span></span>
+      </div>
+    </section>
+
+    <section class="slide split reverse" data-chapter="Silhouette">
+      <div class="silhouette-card">
+        <img src="https://goushiart.jp/wp-content/uploads/2018/04/sculpture-3257653_640.png" alt="彫刻シルエット参考">
+      </div>
+      <div>
+        <p class="kicker">シルエットは超重要</p>
+        <h2>黒塗りでも<br>形が分かるか</h2>
+        <ul class="big-list">
+          <li>遠くから見ても読める形</li>
+          <li>強い輪郭</li>
+          <li>大きな陰影の形</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="slide warning" data-chapter="Beginner Mistakes">
+      <p class="kicker">よくある初心者ミス</p>
+      <h2>形ではなく「光の読み」を失っている</h2>
+      <div class="mistake-grid">
+        <p>全部丸める</p>
+        <p>稜線を消しすぎる</p>
+        <p>面方向を考えない</p>
+        <p>ライト確認しない</p>
+        <p>ハイライトを見ていない</p>
+      </div>
+    </section>
+
+    <section class="slide split" data-chapter="Practice">
+      <div>
+        <p class="kicker">稜線を見る練習</p>
+        <h2>白黒で見る</h2>
+        <ul class="big-list compact">
+          <li>MatCap白</li>
+          <li>グレーマテリアル</li>
+          <li>1灯ライト</li>
+          <li>ハイライトの流れを見る</li>
+        </ul>
+      </div>
+      <div class="image-frame mouth">
+        <img src="https://goushiart.jp/wp-content/uploads/2018/04/mouth-2160205_640.jpg" alt="口元の陰影参考">
+      </div>
+    </section>
+
+    <section class="slide split reverse" data-chapter="Assignment">
+      <div class="assignment-visual">
+        <div class="face-ball"></div>
+        <div class="ridge-line r1"></div>
+        <div class="ridge-line r2"></div>
+        <div class="ridge-line r3"></div>
+      </div>
+      <div>
+        <p class="kicker">実践課題</p>
+        <h2>球体だけで<br>顔を作る</h2>
+        <ul class="big-list compact">
+          <li>稜線を追加</li>
+          <li>面を切り替える</li>
+          <li>ハイライトを意識</li>
+          <li>目的: 面で形を作る</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="slide closing" data-chapter="Summary">
+      <p class="kicker">まとめ</p>
+      <h2>良いモデルとは、<br>光で形が読めるモデル</h2>
+      <div class="summary-words">
+        <span>稜線</span><span>面方向</span><span>明暗</span><span>シルエット</span><span>ハイライト</span>
+      </div>
+    </section>
+  </main>
+
+  <nav class="controls" aria-label="スライド操作">
+    <button id="prev" type="button" aria-label="前のスライド">‹</button>
+    <div class="counter"><span id="current">1</span> / <span id="total">16</span></div>
+    <button id="next" type="button" aria-label="次のスライド">›</button>
+    <button id="fullscreen" type="button" aria-label="全画面表示">⛶</button>
+  </nav>
+  <div class="progress" aria-hidden="true"><span id="bar"></span></div>
+  <script src="app.js"></script>
+</body>
+</html>
